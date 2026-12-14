@@ -404,6 +404,7 @@ No subscription — pure pay-as-you-go, no minimum spend.
 | Recraft v3 | ~$0.04/image | 25 images |
 | Seedream 5 Pro (up to 1536x1536) | $0.0675/image | ~14 images |
 | Seedream 5 Pro (up to 2048x2048) | $0.135/image | ~7 images |
+| Nano Banana 3 (`gemini_fal_image`, `gemini-nano-banana-3`) | token-billed; resolution-dependent (1K–8K) | quote required |
 
 **Video generation:**
 
