@@ -1086,6 +1086,12 @@ Google TTS offers 700+ voices across 50+ languages. Voice names follow the patte
 | GPT Image 2 | 1024x1536 / 1536x1024 | medium | $0.041 |
 | GPT Image 2 | 1024x1536 / 1536x1024 | high | $0.165 |
 
+**GPT Image 2.6 on fal:** `openai_fal_image` exposes `gpt-image-2.6-flare` and
+`gpt-image-2.6-sunburst` (generate and edit) with `FAL_KEY`. fal bills them by
+tokens at OpenAI's list rates (image output $30 per 1M tokens), so the price depends
+on size and `quality` (`auto`…`max`); get a quote before production. The direct
+`openai_image` tool does not route 2.6 yet.
+
 > **Note:** DALL-E 2/3 were shut down by OpenAI on 2026-05-12, and the `gpt-image-1` family (`gpt-image-1-mini`, `gpt-image-1.5`) retires 2026-12-01 — `gpt-image-2` is OpenAI's recommended replacement ([deprecations](https://developers.openai.com/api/docs/deprecations)).
 
 **Free tier:** None. Requires prepaid billing. Previously offered $5 in free credits for new accounts (discontinued for most signups).

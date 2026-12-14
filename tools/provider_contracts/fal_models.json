@@ -4483,6 +4483,628 @@
     "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.5/sunburst/text-to-image",
     "verified_on": "2026-10-03"
   },
+  "openai/gpt-image-2.6/flare/text-to-image": {
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "prompt"
+      ],
+      "properties": {
+        "frame_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16,
+          "default": 9
+        },
+        "image_size": {
+          "default": "landscape_4_3",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 32000,
+          "minLength": 1
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "background": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "default": "auto"
+        },
+        "frame_duration_ms": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 2000,
+          "default": 200
+        },
+        "svg_model": {
+          "type": "string",
+          "enum": [
+            "gpt-6-astra",
+            "gpt-5.5",
+            "gpt-5.4",
+            "gpt-5.6-terra",
+            "gpt-6-luna",
+            "gpt-6-sol"
+          ],
+          "default": "gpt-6-astra"
+        },
+        "output_format": {
+          "type": "string",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp",
+            "gif",
+            "svg"
+          ],
+          "default": "png"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 10
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "high"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "$defs": {
+        "ImageSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            },
+            "height": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.6/flare/text-to-image",
+    "verified_on": "2026-12-14"
+  },
+  "openai/gpt-image-2.6/flare/edit": {
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "prompt",
+        "image_urls"
+      ],
+      "properties": {
+        "frame_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16,
+          "default": 9
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 32000,
+          "minLength": 1
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16
+        },
+        "output_format": {
+          "type": "string",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp",
+            "gif"
+          ],
+          "default": "png"
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "high"
+        },
+        "markup_image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "default": "auto"
+        },
+        "frame_duration_ms": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 2000,
+          "default": 200
+        },
+        "mask_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_size": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 10
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "$defs": {
+        "ImageSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            },
+            "height": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.6/flare/edit",
+    "verified_on": "2026-12-14"
+  },
+  "openai/gpt-image-2.6/sunburst/text-to-image": {
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "prompt"
+      ],
+      "properties": {
+        "output_format": {
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp",
+            "gif",
+            "svg"
+          ]
+        },
+        "image_size": {
+          "default": "landscape_4_3",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1
+        },
+        "prompt": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 32000
+        },
+        "frame_duration_ms": {
+          "type": "integer",
+          "default": 200,
+          "maximum": 2000,
+          "minimum": 20
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "frame_count": {
+          "type": "integer",
+          "default": 9,
+          "maximum": 16,
+          "minimum": 2
+        },
+        "quality": {
+          "type": "string",
+          "default": "high",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "svg_model": {
+          "type": "string",
+          "default": "gpt-6-astra",
+          "enum": [
+            "gpt-6-astra",
+            "gpt-5.5",
+            "gpt-5.4",
+            "gpt-5.6-terra",
+            "gpt-6-luna",
+            "gpt-6-sol"
+          ]
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "default": "high",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        }
+      },
+      "$defs": {
+        "ImageSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.6/sunburst/text-to-image",
+    "verified_on": "2026-12-14"
+  },
+  "openai/gpt-image-2.6/sunburst/edit": {
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "prompt",
+        "image_urls"
+      ],
+      "properties": {
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1
+        },
+        "frame_duration_ms": {
+          "type": "integer",
+          "default": 200,
+          "maximum": 2000,
+          "minimum": 20
+        },
+        "frame_count": {
+          "type": "integer",
+          "default": 9,
+          "maximum": 16,
+          "minimum": 2
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "default": "high",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "image_size": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "mask_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16
+        },
+        "prompt": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 32000
+        },
+        "markup_image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "quality": {
+          "type": "string",
+          "default": "high",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "output_format": {
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp",
+            "gif"
+          ]
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "$defs": {
+        "ImageSize": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.6/sunburst/edit",
+    "verified_on": "2026-12-14"
+  },
   "google/nano-banana-2.1": {
     "input_schema": {
       "required": [
