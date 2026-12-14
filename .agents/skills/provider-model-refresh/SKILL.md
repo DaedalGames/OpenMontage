@@ -80,7 +80,7 @@ controls, higher price). All three operations take `duration` 2–45 (or null),
 `image_to_video` uses `image_url`/`image_path` as the first frame and optional
 `end_image_url`; `reference_to_video` takes `reference_image_urls`,
 `reference_video_urls` and `reference_audio_urls`. fal bills per output second
-by resolution; launch discounts are temporary, so quote before production.
+by resolution, and `reference_to_video` also bills each second of reference video; launch discounts are temporary, so quote before production.
 
 Kling O3 on fal exposes five video modes on each of `kling-o3-standard`,
 `kling-o3-pro`, and `kling-o3-4k`: `text_to_video`, `image_to_video`,
